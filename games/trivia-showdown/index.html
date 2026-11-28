@@ -579,9 +579,9 @@
           q: 'A customer is upset because an item is out of stock. What is the best first step?',
           choices: [
             'Stay calm, listen, and help them look at options',
-            'Hide behind the printer until they leave',
-            'Announce, "This is the way," and walk off',
-            'Blame a passing womp rat'
+            'Apologize and offer a discount on their next visit, even though nobody said you could',
+            'Tell them the delivery truck comes tomorrow, so they should just come back then',
+            'Walk them straight to a similar item and say it is basically the same thing'
           ],
           explain: 'Listening first helps the customer feel heard. Then you can check other stores, suggest a similar item, or ask a supervisor if you are stuck.'
         },
@@ -590,9 +590,9 @@
           q: 'A customer is hard of hearing and seems to miss what you said. What should you do?',
           choices: [
             'Ask how they prefer to communicate, then follow their lead',
-            'Yell "CAN YOU HEAR ME NOW" from across the store',
-            'Start speaking in beep-boop droid noises',
-            'Ignore them and help the next person in line'
+            'Speak much louder and slower, stretching out every word',
+            'Write everything down on paper and hand it over without asking first',
+            'Wave a coworker over and let them take over the conversation'
           ],
           explain: 'Don\'t assume. Some people want you to face them and speak clearly. Others prefer writing things down or using a phone. Ask, then do what works for them.'
         },
@@ -601,9 +601,9 @@
           q: "A customer asks you a question you don't know the answer to. What's the best move?",
           choices: [
             'Say "I\'m not sure, but I\'ll find out," then ask a teammate or look it up',
-            'Invent a store policy that definitely does not exist',
-            'Whisper "help" to a houseplant',
-            'Tell them the item is on the moon, aisle 4'
+            'Give your best guess so the customer is not kept waiting',
+            'Tell them to check the store website when they get home',
+            'Say that is not your department and point them toward the front desk'
           ],
           explain: 'It is okay not to know everything. Customers usually trust you more when you are honest and follow through.'
         },
@@ -612,9 +612,9 @@
           q: 'A customer in a wheelchair is looking at a high shelf. What should you do?',
           choices: [
             'Offer help, then wait for them to say yes or tell you what they need',
-            'Climb the shelves like a mountain goat without asking',
-            'Suggest they "use the Force" and walk away',
-            'Pretend you suddenly have to water the fake plants'
+            'Grab the item and hand it down to them right away, to save time',
+            'Roll their chair a little closer to the shelf so they can reach it',
+            'Ask a nearby customer to grab it for them'
           ],
           explain: 'Offer help, but don\'t take over. The customer knows what they need. If they say yes, get what they asked for. If they say no, that is fine too.'
         },
@@ -623,9 +623,9 @@
           q: 'A coworker is being rude to a customer. What should you do?',
           choices: [
             'Step in calmly if you can help, and tell a supervisor what you saw',
-            'Start a dramatic slow-motion showdown in the aisle',
-            'Hand the customer popcorn and say, "This is getting good"',
-            'Join in so you can both get in trouble together'
+            'Help the customer yourself, but do not mention it to anyone afterward',
+            'Wait until your break, then tell the coworker privately that they were rude',
+            'Tell the customer the coworker is just having a bad day'
           ],
           explain: 'Customers deserve respect, and so do coworkers. You don\'t have to pick a fight on the floor. Help the customer if you can, then let a supervisor know.'
         }
@@ -677,6 +677,9 @@
         names: loadNames(),
         scores: [0, 0],
         streaks: [0, 0],
+        laughs: [0, 0],
+        correct: [0, 0],
+        bestStreaks: [0, 0],
         turn: 0,
         used: { starwars: [], johnstown: [], customer: [], custom: [] },
         completed: 0,
@@ -854,7 +857,7 @@
               '<input type="text" id="name1" name="name1" maxlength="24" autocomplete="off" value="' + escapeHtml(state.names[1]) + '">' +
             '</label>' +
           '</div>' +
-          '<label class="check"><input type="checkbox" id="soundOn"' + (state.sound ? ' checked' : '') + '> Sound effects (off unless you turn them on)</label>' +
+          '<label class="check"><input type="checkbox" id="soundOn"' + (state.sound ? ' checked' : '') + '> Sound effects</label>' +
           '<button type="submit" class="btn btn-gold btn-full">Play</button>' +
           '<div class="row">' +
             '<button type="button" class="btn btn-ghost" data-act="goto" data-screen="add">Add a question</button>' +
@@ -866,9 +869,10 @@
           '<strong>How it works</strong>' +
           '<ul>' +
             '<li>Take turns. Pick a category. Talk as long as you want — there is no timer.</li>' +
-            '<li>A miss is just no points. You still get the answer, and you can teach it.</li>' +
+            '<li>A miss is just no points. You still get the answer — and explaining it in your own words can earn a Teach Me bonus.</li>' +
+            '<li>Three right in a row starts a streak bonus: right answers are worth 150 instead of 100 until you miss.</li>' +
             '<li>After some questions, a Talk about it prompt or a Challenge card pops up. That\'s the fun part.</li>' +
-            '<li>If someone makes you laugh, tap the bonus.</li>' +
+            '<li>If someone makes you laugh, tap the bonus — up to 2 per player each game, so the funny can\'t decide the winner.</li>' +
           '</ul>' +
         '</div>';
     }
@@ -965,6 +969,7 @@
           '<p class="q-text" style="font-size:1.15rem;margin-top:0;">' + escapeHtml(cur.q) + '</p>' +
           choices +
           (cur.explain ? '<p class="explain">' + escapeHtml(cur.explain) + '</p>' : '') +
+          (kind === 'correct' ? '<p class="explain"><strong>+' + (cur.earned || 100) + ' points</strong>' + (cur.streakBonus ? ' — includes a +50 streak bonus.' : '') + '</p>' : '') +
           teachBlock(cur) +
           laughButton() +
           '<div class="actions">' +
@@ -975,12 +980,23 @@
 
     function teachBlock(cur) {
       if (!cur.teach) return '';
-      return '<div class="teach"><strong>Teach me!</strong> If you know this one, explain it in your own words. That\'s the best part.</div>';
+      var html = '<div class="teach"><strong>Teach me!</strong> If you know this one, explain it in your own words. That\'s the best part.';
+      if (cur.result && cur.result !== 'spoken-wait') {
+        if (cur.teachAwarded) {
+          html += '<p class="footer-note" role="status" style="margin-top:8px;">Teach bonus added — nice teaching.</p>';
+        } else {
+          html += '<div class="laugh-row"><button type="button" class="btn btn-soft" data-act="teach-award">They explained it well · +50</button></div>';
+        }
+      }
+      return html + '</div>';
     }
 
     function laughButton() {
       if (laughUsed) {
         return '<p class="footer-note" role="status">Laugh bonus added — nice.</p>';
+      }
+      if (state.laughs[state.turn] >= 2) {
+        return '<p class="footer-note" role="status">No laugh bonuses left for ' + escapeHtml(state.names[state.turn]) + ' this game — max 2 each, so the funny can\'t decide the winner.</p>';
       }
       return '<div class="laugh-row"><button type="button" class="btn btn-soft" data-act="laugh">They made me laugh · +50</button></div>';
     }
@@ -1084,6 +1100,8 @@
           '<p class="eyebrow">Game over</p>' +
           '<h1 data-focus>' + title + '</h1>' +
           '<p class="tagline">' + sub + '</p>' +
+          '<p class="footer-note">' + escapeHtml(state.names[0]) + ' got ' + state.correct[0] + ' right · best streak ' + state.bestStreaks[0] + ' · ' + state.laughs[0] + ' laugh bonus' + (state.laughs[0] === 1 ? '' : 'es') + '</p>' +
+          '<p class="footer-note">' + escapeHtml(state.names[1]) + ' got ' + state.correct[1] + ' right · best streak ' + state.bestStreaks[1] + ' · ' + state.laughs[1] + ' laugh bonus' + (state.laughs[1] === 1 ? '' : 'es') + '</p>' +
           '<div class="actions" style="justify-content:center;">' +
             '<button type="button" class="btn btn-gold" data-act="play-again">Play again</button>' +
             '<button type="button" class="btn btn-ghost" data-act="confirm-reset">Start over</button>' +
@@ -1149,6 +1167,9 @@
       saveSound();
       state.scores = [0, 0];
       state.streaks = [0, 0];
+      state.laughs = [0, 0];
+      state.correct = [0, 0];
+      state.bestStreaks = [0, 0];
       state.turn = 0;
       state.used = { starwars: [], johnstown: [], customer: [], custom: [] };
       state.completed = 0;
@@ -1188,10 +1209,18 @@
       if (act === 'after-reveal') { afterReveal(); return; }
       if (act === 'goto-board') { advanceTurn(); maybeEndOrBoard(); return; }
       if (act === 'laugh') { awardLaugh(); return; }
+      if (act === 'teach-award') { awardTeach(); return; }
       if (act === 'rate') { state.challengeRating = Number(btn.getAttribute('data-n')); render(); return; }
       if (act === 'award-challenge') { awardChallenge(); return; }
       if (act === 'skip-challenge') { skipChallenge(); return; }
-      if (act === 'end-game') { state.screen = 'end'; render(); return; }
+      if (act === 'end-game') {
+        showModal('End the game?', 'You will see the final scores. Unplayed questions stay for next time.', 'End game', function () {
+          hideModal();
+          state.screen = 'end';
+          render();
+        });
+        return;
+      }
       if (act === 'play-again') { playAgain(); return; }
       if (act === 'confirm-reset') { confirmReset(); return; }
       if (act === 'edit-q') { startEdit(btn.getAttribute('data-id')); return; }
@@ -1233,6 +1262,9 @@
         shuffled: shuffled,
         picked: null,
         result: null,
+        teachAwarded: false,
+        earned: 0,
+        streakBonus: 0,
         flavor: Math.floor(Math.random() * 4)
       };
       state.screen = 'question';
@@ -1306,7 +1338,15 @@
     function applyCorrect() {
       var bonus = state.streaks[state.turn] >= 2 ? 50 : 0;
       state.streaks[state.turn] += 1;
+      if (state.streaks[state.turn] > state.bestStreaks[state.turn]) {
+        state.bestStreaks[state.turn] = state.streaks[state.turn];
+      }
+      state.correct[state.turn] += 1;
       state.scores[state.turn] += 100 + bonus;
+      if (state.current) {
+        state.current.earned = 100 + bonus;
+        state.current.streakBonus = bonus;
+      }
     }
 
     function afterReveal() {
@@ -1358,7 +1398,18 @@
 
     function awardLaugh() {
       if (laughUsed) return;
+      if (state.laughs[state.turn] >= 2) return;
       laughUsed = true;
+      state.laughs[state.turn] += 1;
+      state.scores[state.turn] += 50;
+      playTone(784, 0.12);
+      render();
+    }
+
+    function awardTeach() {
+      var cur = state.current;
+      if (!cur || !cur.teach || cur.teachAwarded) return;
+      cur.teachAwarded = true;
       state.scores[state.turn] += 50;
       playTone(784, 0.12);
       render();
@@ -1381,6 +1432,9 @@
     function playAgain() {
       state.scores = [0, 0];
       state.streaks = [0, 0];
+      state.laughs = [0, 0];
+      state.correct = [0, 0];
+      state.bestStreaks = [0, 0];
       state.turn = 0;
       state.used = { starwars: [], johnstown: [], customer: [], custom: [] };
       state.completed = 0;
@@ -1521,6 +1575,9 @@
           talk: state.talk,
           challenge: state.challenge,
           challengeRating: state.challengeRating,
+          laughs: state.laughs.slice(),
+          correct: state.correct.slice(),
+          bestStreaks: state.bestStreaks.slice(),
           sound: state.sound,
           laughUsed: laughUsed
         };
