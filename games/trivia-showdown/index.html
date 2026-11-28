@@ -382,6 +382,17 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
+    [hidden] { display: none !important; }
+    .more-toggle {
+      min-height: 44px;
+      padding: 8px 0;
+      color: var(--blue);
+      font-weight: 700;
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .auto-note { margin: 8px 0 0; color: var(--muted); font-size: 0.88rem; }
     .list-q { display: flex; flex-direction: column; gap: 8px; }
     .list-q .item {
       display: flex;
@@ -456,110 +467,110 @@
       starwars: [
         {
           id: 'sw1',
-          q: 'Grogu is the same species as which famous Jedi?',
+          q: 'Grogu is the same species as which famous Jedi — the one who would definitely need a booster seat at the returns counter?',
           choices: [
             'Yoda',
             'A very small, very grumpy grocer from Altoona',
             'The inventor of space yogurt',
             "Din Djarin's dentist"
           ],
-          explain: 'Grogu is a young member of the same mysterious species as Yoda. Ahsoka Tano later revealed that the child\'s name is Grogu.'
+          explain: 'Same species as Yoda. Ahsoka later told Din the child\'s name: Grogu.'
         },
         {
           id: 'sw2',
-          q: "What is the Mandalorian bounty hunter's real name?",
+          q: "The Mandalorian never takes off his helmet on the clock. What name goes on the tag?",
           choices: [
             'Din Djarin',
             'Bob from Accounting',
             'Helmet McHelmetface',
             'Greg'
           ],
-          explain: 'The armored bounty hunter is Din Djarin. He was raised as a Mandalorian foundling.'
+          explain: 'His name is Din Djarin, raised as a Mandalorian foundling. This is the way... to spell it on a name tag.'
         },
         {
           id: 'sw3',
-          q: 'What rare metal is Mandalorian armor often made from?',
+          q: 'Mandalorian armor is made of what rare metal — the only thing tougher than a customer with no receipt?',
           choices: [
             'Beskar',
             'Recycled cookie sheets',
             'Super-glued tinfoil',
             'Emotional damage'
           ],
-          explain: 'Beskar is a rare, very strong Mandalorian metal. It can even stand up to a lightsaber.'
+          explain: 'Beskar. Rare, and strong enough to stand up to a lightsaber.'
         },
         {
           id: 'sw4',
-          q: 'What is the Darksaber?',
+          q: 'What is the Darksaber — besides the galaxy\'s most dramatic way to point someone to aisle 7?',
           choices: [
             'A black-bladed lightsaber that became a symbol of Mandalorian leadership',
             'A very dramatic hairdryer',
             'The remote nobody can find in the couch',
             "Moff Gideon's leftover bread knife"
           ],
-          explain: 'The Darksaber was created by Tarre Vizsla, the first Mandalorian accepted into the Jedi Order. It has a unique black blade and later became a symbol of Mandalorian leadership.'
+          explain: 'A black-bladed lightsaber created by Tarre Vizsla, the first Mandalorian Jedi. It later became the symbol of Mandalorian leadership.'
         },
         {
           id: 'sw5',
-          q: "Who is Ahsoka Tano's Jedi teacher during the Clone Wars?",
+          q: "Who was Ahsoka Tano's Jedi teacher in the Clone Wars — her manager, if the Temple had a shift schedule?",
           choices: [
             'Anakin Skywalker',
             'A substitute teacher who lost the lesson plan',
             'A talking houseplant who knows the Force',
             'Captain Rex, who is definitely not a Jedi but would try anyway'
           ],
-          explain: 'Ahsoka was Anakin Skywalker\'s Padawan. He nicknamed her "Snips," and she called him "Skyguy." Plo Koon found her as a child, but Anakin was her teacher.'
+          explain: 'Anakin Skywalker was her teacher. He called her "Snips," she called him "Skyguy." Plo Koon found her as a child, but Anakin ran the training.'
         },
         {
           id: 'sw6',
-          q: 'Captain Rex led clone troopers in which unit?',
+          q: 'Captain Rex led which unit — the clone squad you\'d want beside you in a Black Friday rush?',
           choices: [
             'The 501st Legion',
             'The "We Forgot Our Helmets" club',
             'A very organized book club',
             'The Johnstown Mill Rats bench'
           ],
-          explain: 'Rex (CT-7567) was a captain in the 501st Legion, leading Torrent Company. He often fought alongside Anakin Skywalker and Ahsoka Tano.'
+          explain: 'Rex (CT-7567) led Torrent Company in the 501st Legion, often alongside Anakin and Ahsoka.'
         }
       ],
       johnstown: [
         {
           id: 'jt1',
-          q: 'In what year did the most famous Johnstown flood happen, after the South Fork Dam broke?',
+          q: 'The South Fork Dam broke and Johnstown got the flood people still mean when they say "the flood." What year?',
           choices: ['1889', '1936', '1977', '1862'],
-          explain: 'On May 31, 1889, the South Fork Dam failed and floodwaters reached Johnstown. There were later floods in 1936 and 1977, but 1889 is the one most people mean.'
+          explain: 'May 31, 1889. Later floods hit in 1936 and 1977, but "the Johnstown flood" almost always means 1889.'
         },
         {
           id: 'jt2',
-          q: 'What is the Johnstown Inclined Plane?',
+          q: 'The Johnstown Inclined Plane is basically a hillside elevator with a serious work ethic. What is it, exactly?',
           choices: [
             'A steep railway that carries people up Yoder Hill',
             'A really long skateboard ramp with a day job',
             'An escalator that joined the gym',
             'A roller coaster that forgot to add the loops'
           ],
-          explain: 'Built after the 1889 flood and opened in 1891, the Inclined Plane climbs Yoder Hill at a steep grade. It later carried thousands of people to safety during floods.'
+          explain: 'Opened in 1891, after the 1889 flood, it climbs Yoder Hill at a steep grade. In later floods it carried thousands of people to safety.'
         },
         {
           id: 'jt3',
-          q: 'Johnstown sits where two rivers meet. Which two?',
+          q: 'Downtown Johnstown sits at "the Point." Which two rivers show up there and refuse to pick a new hangout?',
           choices: [
             'The Stonycreek and the Little Conemaugh',
             'The Mississippi and the Nile, after a wrong turn',
             'Two creeks that refuse to make eye contact',
             'The Hot Chocolate River and the Gravy Canal'
           ],
-          explain: 'Downtown Johnstown is at "the Point," where the Stonycreek River and the Little Conemaugh River come together.'
+          explain: 'The Stonycreek and the Little Conemaugh meet at the Point, which is why downtown sits right there.'
         },
         {
           id: 'jt4',
-          q: "What is Sargent's Stadium at the Point best known for?",
+          q: "Sargent's Stadium at the Point is Johnstown's riverfront hangout. What's it best known for?",
           choices: [
             'Baseball and community events',
             'Intergalactic podracing, every Tuesday',
             'A very large sock drawer',
             'Secret meetings of the local pigeon council'
           ],
-          explain: 'The stadium was built in 1926 at the Point. Today it is home to the Johnstown Mill Rats and also hosts the AAABA amateur baseball tournament.'
+          explain: 'Built in 1926 at the Point. Home of the Johnstown Mill Rats, and host of the AAABA amateur baseball tournament.'
         },
         {
           id: 'jt5',
@@ -576,7 +587,7 @@
       customer: [
         {
           id: 'cu1',
-          q: 'A customer is upset because an item is out of stock. What is the best first step?',
+          q: 'A customer is upset because an item is out of stock. Before you announce, "This is the way... to the returns counter," what is the best first step?',
           choices: [
             'Stay calm, listen, and help them look at options',
             'Apologize and offer a discount on their next visit, even though nobody said you could',
@@ -587,7 +598,7 @@
         },
         {
           id: 'cu2',
-          q: 'A customer is hard of hearing and seems to miss what you said. What should you do?',
+          q: 'A customer is hard of hearing and seems to miss what you said. (No, do not go full stormtrooper.) What should you do?',
           choices: [
             'Ask how they prefer to communicate, then follow their lead',
             'Speak much louder and slower, stretching out every word',
@@ -598,7 +609,7 @@
         },
         {
           id: 'cu3',
-          q: "A customer asks you a question you don't know the answer to. What's the best move?",
+          q: "A customer asks you a question you don't know. What's the best move — no guessing, no Force mind tricks?",
           choices: [
             'Say "I\'m not sure, but I\'ll find out," then ask a teammate or look it up',
             'Give your best guess so the customer is not kept waiting',
@@ -609,7 +620,7 @@
         },
         {
           id: 'cu4',
-          q: 'A customer in a wheelchair is looking at a high shelf. What should you do?',
+          q: 'A customer in a wheelchair is looking at a high shelf. What should you do — without taking over the quest?',
           choices: [
             'Offer help, then wait for them to say yes or tell you what they need',
             'Grab the item and hand it down to them right away, to save time',
@@ -620,7 +631,7 @@
         },
         {
           id: 'cu5',
-          q: 'A coworker is being rude to a customer. What should you do?',
+          q: 'A coworker is being rude to a customer. What should you do, without turning the aisle into a Clone Wars episode?',
           choices: [
             'Step in calmly if you can help, and tell a supervisor what you saw',
             'Help the customer yourself, but do not mention it to anyone afterward',
@@ -657,7 +668,7 @@
       { id: 'starwars', name: 'Star Wars', sub: 'Mandalorian & Clone Wars', cls: 'sw', teach: true },
       { id: 'johnstown', name: 'Johnstown', sub: 'Hometown history', cls: 'jt', teach: false },
       { id: 'customer', name: 'Customer Curveballs', sub: 'On-the-job situations', cls: 'cu', teach: false },
-      { id: 'custom', name: 'Character Corner', sub: 'Add your own questions', cls: 'cc', teach: true }
+      { id: 'custom', name: 'Character Corner', sub: 'Stump the other player', cls: 'cc', teach: true }
     ];
 
     var NICE_YES = ['You got it!', 'Nice one!', 'That\'s it!', 'Nailed it!'];
@@ -667,9 +678,11 @@
     var audioCtx = null;
     var editingId = null;
     var formError = '';
-    var formMode = 'mc';
+    var formMode = 'spoken';
+    var formMore = false;
     var laughUsed = false;
     var lastFocus = null;
+    var autoTimer = null;
 
     function newGameState() {
       return {
@@ -690,6 +703,7 @@
         challengeUsed: [],
         challengeRating: 0,
         sound: loadSound(),
+        autoNext: loadAuto(),
         pendingAfter: null
       };
     }
@@ -717,6 +731,27 @@
 
     function saveSound() {
       try { localStorage.setItem(LS_SOUND, state.sound ? '1' : '0'); } catch (e) {}
+    }
+
+    function loadAuto() {
+      try { return localStorage.getItem('trivia-showdown-auto') === '1'; } catch (e) { return false; }
+    }
+
+    function saveAuto() {
+      try { localStorage.setItem('trivia-showdown-auto', state.autoNext ? '1' : '0'); } catch (e) {}
+    }
+
+    function clearAuto() {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    }
+
+    function armAuto() {
+      clearAuto();
+      if (!state.autoNext) return;
+      autoTimer = setTimeout(function () {
+        autoTimer = null;
+        afterReveal();
+      }, 5000);
     }
 
     function loadCustom() {
@@ -858,7 +893,9 @@
             '</label>' +
           '</div>' +
           '<label class="check"><input type="checkbox" id="soundOn"' + (state.sound ? ' checked' : '') + '> Sound effects</label>' +
+          '<label class="check"><input type="checkbox" id="autoOn"' + (state.autoNext ? ' checked' : '') + '> Auto-advance to the next question after 5 seconds</label>' +
           '<button type="submit" class="btn btn-gold btn-full">Play</button>' +
+          '<p class="footer-note" style="margin:0;">Stump the other player! Type a question you know the answer to.</p>' +
           '<div class="row">' +
             '<button type="button" class="btn btn-ghost" data-act="goto" data-screen="add">Add a question</button>' +
             '<button type="button" class="btn btn-ghost" data-act="goto" data-screen="manage">Your questions</button>' +
@@ -871,7 +908,7 @@
             '<li>Take turns. Pick a category. Talk as long as you want — there is no timer.</li>' +
             '<li>A miss is just no points. You still get the answer — and explaining it in your own words can earn a Teach Me bonus.</li>' +
             '<li>Three right in a row starts a streak bonus: right answers are worth 150 instead of 100 until you miss.</li>' +
-            '<li>After some questions, a Talk about it prompt or a Challenge card pops up. That\'s the fun part.</li>' +
+            '<li>Once in a while, a Talk about it prompt or a Challenge card pops up.</li>' +
             '<li>If someone makes you laugh, tap the bonus — up to 2 per player each game, so the funny can\'t decide the winner.</li>' +
           '</ul>' +
         '</div>';
@@ -883,7 +920,7 @@
         var total = questionsFor(c.id).length;
         var disabled = left === 0 && !(c.id === 'custom' && total === 0);
         var leftText = c.id === 'custom' && total === 0
-          ? 'No questions yet — add one'
+          ? 'No questions yet — add one and stump them'
           : (left + ' of ' + total + ' left');
         return '<button type="button" class="cat ' + c.cls + '" data-act="pick-cat" data-cat="' + c.id + '"' +
           (disabled ? ' disabled' : '') +
@@ -896,6 +933,7 @@
         '<h2 data-focus>Pick a category</h2>' +
         '<p class="footer-note" style="margin-top:0;margin-bottom:12px;">Tap a name above to change whose turn it is.</p>' +
         '<div class="grid-cats">' + tiles + '</div>' +
+        '<p class="footer-note">Stump the other player! Type a question you know the answer to.</p>' +
         '<div class="actions">' +
           '<button type="button" class="btn btn-blue" data-act="goto" data-screen="add">Add a question</button>' +
           '<button type="button" class="btn btn-ghost" data-act="end-game">End game</button>' +
@@ -905,6 +943,7 @@
     function viewQuestion() {
       var cur = state.current;
       if (!cur) return viewBoard();
+      if (cur.result) return viewQuestionResult(cur);
       var body;
       if (cur.mode === 'spoken') {
         body = '<p class="footer-note">Say your answer out loud. When you\'re ready, show the answer. No rush.</p>' +
@@ -928,9 +967,26 @@
     }
 
     function viewReveal() {
-      var cur = state.current;
-      if (!cur) return viewBoard();
+      return viewQuestion();
+    }
+
+    function viewQuestionResult(cur) {
       var kind = cur.result;
+      if (kind === 'spoken-wait') {
+        return topLinks() + scoreboard() +
+          '<div class="card q-card">' +
+            '<p class="eyebrow">' + escapeHtml(cur.catName) + ' · ' + escapeHtml(state.names[state.turn]) + '\'s turn</p>' +
+            '<h2 class="q-text" data-focus>' + escapeHtml(cur.q) + '</h2>' +
+            '<p class="explain"><strong>Answer:</strong> ' + escapeHtml(cur.answer) + '</p>' +
+            (cur.explain ? '<p class="explain">' + escapeHtml(cur.explain) + '</p>' : '') +
+            teachBlock(cur) +
+            '<p class="footer-note">Did ' + escapeHtml(state.names[state.turn]) + ' get it?</p>' +
+            '<div class="actions">' +
+              '<button type="button" class="btn btn-gold" data-act="spoken-score" data-ok="1">Got it</button>' +
+              '<button type="button" class="btn btn-ghost" data-act="spoken-score" data-ok="0">Not this time</button>' +
+            '</div>' +
+          '</div>';
+      }
       var banner, cls;
       if (kind === 'correct') { banner = NICE_YES[cur.flavor % NICE_YES.length]; cls = 'ok'; }
       else if (kind === 'skip') { banner = 'Skipped. Here\'s the answer.'; cls = 'no'; }
@@ -947,34 +1003,21 @@
         }).join('') + '</div>';
       } else {
         choices = '<p class="explain"><strong>Answer:</strong> ' + escapeHtml(cur.answer) + '</p>';
-        if (kind === 'spoken-wait') {
-          return topLinks() + scoreboard() +
-            '<div class="card q-card pop">' +
-            '<p class="eyebrow">' + escapeHtml(cur.catName) + '</p>' +
-            '<h2 data-focus>The answer</h2>' +
-            '<p class="explain"><strong>' + escapeHtml(cur.answer) + '</strong></p>' +
-            (cur.explain ? '<p class="explain">' + escapeHtml(cur.explain) + '</p>' : '') +
-            teachBlock(cur) +
-            '<p class="footer-note">Did ' + escapeHtml(state.names[state.turn]) + ' get it?</p>' +
-            '<div class="actions">' +
-              '<button type="button" class="btn btn-gold" data-act="spoken-score" data-ok="1">Got it</button>' +
-              '<button type="button" class="btn btn-ghost" data-act="spoken-score" data-ok="0">Not this time</button>' +
-            '</div></div>';
-        }
       }
       return topLinks() + scoreboard() +
-        '<div class="card q-card pop">' +
-          '<p class="eyebrow">' + escapeHtml(cur.catName) + '</p>' +
+        '<div class="card q-card">' +
+          '<p class="eyebrow">' + escapeHtml(cur.catName) + ' · ' + escapeHtml(state.names[state.turn]) + '\'s turn</p>' +
+          '<h2 class="q-text">' + escapeHtml(cur.q) + '</h2>' +
           '<div class="banner ' + cls + '" data-focus role="status">' + banner + '</div>' +
-          '<p class="q-text" style="font-size:1.15rem;margin-top:0;">' + escapeHtml(cur.q) + '</p>' +
           choices +
           (cur.explain ? '<p class="explain">' + escapeHtml(cur.explain) + '</p>' : '') +
           (kind === 'correct' ? '<p class="explain"><strong>+' + (cur.earned || 100) + ' points</strong>' + (cur.streakBonus ? ' — includes a +50 streak bonus.' : '') + '</p>' : '') +
           teachBlock(cur) +
           laughButton() +
           '<div class="actions">' +
-            '<button type="button" class="btn btn-gold" data-act="after-reveal">Next</button>' +
+            '<button type="button" class="btn btn-gold btn-full" data-act="after-reveal">Next</button>' +
           '</div>' +
+          (state.autoNext ? '<p class="auto-note">Next will happen in 5 seconds, or tap Next now.</p>' : '') +
         '</div>';
     }
 
@@ -1045,25 +1088,39 @@
 
     function viewAdd() {
       var customs = loadCustom();
+      var other = state.names[0] === 'Player 1' && state.names[1] === 'Player 2'
+        ? 'the other player'
+        : state.names[otherIndex()];
       return topLinks('<button type="button" class="btn btn-ghost" data-act="back-from-form">Back</button>') +
         '<h2 data-focus>' + (editingId ? 'Edit question' : 'Add a question') + '</h2>' +
-        '<p class="tagline">Ideas: a favorite anime or show, a character you\'re writing, a fight scene, or anything you can teach the other player.</p>' +
+        '<p class="tagline">Stump ' + escapeHtml(other) + '! Type a question you know the answer to.</p>' +
         (formError ? '<p class="banner no" role="alert">' + escapeHtml(formError) + '</p>' : '') +
         '<form class="card stack" data-form="add">' +
-          '<label class="field">The question<textarea id="fq" name="q" required maxlength="400"></textarea></label>' +
-          '<label class="field">The correct answer<input type="text" id="fa" name="a" required maxlength="200"></label>' +
-          '<label class="field">Optional: teach-it explanation<textarea id="fe" name="e" maxlength="400"></textarea></label>' +
-          '<p class="footer-note" style="margin:0;">How should it be answered?</p>' +
-          '<div class="row">' +
-            '<label class="check"><input type="radio" name="mode" value="mc"' + (formMode === 'mc' ? ' checked' : '') + '> Multiple choice</label>' +
-            '<label class="check"><input type="radio" name="mode" value="spoken"' + (formMode === 'spoken' ? ' checked' : '') + '> Say it out loud</label>' +
+          '<label class="field">Your question' +
+            '<textarea id="fq" name="q" required maxlength="400" placeholder="Example: Who would win in a fight, your character or Ahsoka?"></textarea>' +
+          '</label>' +
+          '<label class="field">The answer' +
+            '<input type="text" id="fa" name="a" required maxlength="200" placeholder="Example: She never drops her sword.">' +
+          '</label>' +
+          '<button type="submit" class="btn btn-gold btn-full">Save</button>' +
+          '<button type="button" class="more-toggle" data-act="toggle-more" aria-expanded="' + (formMore ? 'true' : 'false') + '">' +
+            (formMore ? 'Hide extra options' : 'More options') +
+          '</button>' +
+          '<div id="more-options" class="stack"' + (formMore ? '' : ' hidden') + '>' +
+            '<label class="field">Optional: a short tip to show after the answer' +
+              '<textarea id="fe" name="e" maxlength="400" placeholder="Optional. A sentence that teaches the answer."></textarea>' +
+            '</label>' +
+            '<p class="footer-note" style="margin:0;">Want multiple choices? Add three wrong answers. Otherwise you\'ll just say the answer out loud.</p>' +
+            '<div class="row">' +
+              '<label class="check"><input type="radio" name="mode" value="spoken"' + (formMode !== 'mc' ? ' checked' : '') + '> Say it out loud</label>' +
+              '<label class="check"><input type="radio" name="mode" value="mc"' + (formMode === 'mc' ? ' checked' : '') + '> Multiple choice</label>' +
+            '</div>' +
+            '<div id="wrong-fields"' + (formMode === 'mc' ? '' : ' hidden') + ' class="stack">' +
+              '<label class="field">Wrong choice 1<input type="text" id="fw1" maxlength="200"></label>' +
+              '<label class="field">Wrong choice 2<input type="text" id="fw2" maxlength="200"></label>' +
+              '<label class="field">Wrong choice 3<input type="text" id="fw3" maxlength="200"></label>' +
+            '</div>' +
           '</div>' +
-          '<div id="wrong-fields"' + (formMode === 'spoken' ? ' hidden' : '') + ' class="stack">' +
-            '<label class="field">Wrong choice 1<input type="text" id="fw1" maxlength="200"></label>' +
-            '<label class="field">Wrong choice 2<input type="text" id="fw2" maxlength="200"></label>' +
-            '<label class="field">Wrong choice 3<input type="text" id="fw3" maxlength="200"></label>' +
-          '</div>' +
-          '<button type="submit" class="btn btn-gold btn-full">Save question</button>' +
         '</form>' +
         (customs.length ? '<p class="footer-note">' + customs.length + ' saved in Character Corner. You can edit or delete them from Your questions.</p>' : '');
     }
@@ -1163,8 +1220,11 @@
       state.names = [n0, n1];
       var soundEl = document.getElementById('soundOn');
       state.sound = !!(soundEl && soundEl.checked);
+      var autoEl = document.getElementById('autoOn');
+      state.autoNext = !!(autoEl && autoEl.checked);
       saveNames();
       saveSound();
+      saveAuto();
       state.scores = [0, 0];
       state.streaks = [0, 0];
       state.laughs = [0, 0];
@@ -1185,9 +1245,18 @@
       var btn = e.currentTarget;
       var act = btn.getAttribute('data-act');
       if (act === 'goto') {
-        editingId = null; formError = ''; formMode = 'mc'; stash = null;
+        editingId = null; formError = ''; stash = null;
+        formMode = 'spoken';
+        formMore = false;
         state.screen = btn.getAttribute('data-screen');
         render();
+        return;
+      }
+      if (act === 'toggle-more') {
+        stashAddForm();
+        formMore = !formMore;
+        render();
+        restoreAddForm();
         return;
       }
       if (act === 'back-from-form') {
@@ -1231,7 +1300,7 @@
       var cat = CATS.filter(function (c) { return c.id === catId; })[0];
       var left = remaining(catId);
       if (catId === 'custom' && questionsFor('custom').length === 0) {
-        editingId = null; formError = ''; formMode = 'mc'; stash = null;
+        editingId = null; formError = ''; formMode = 'spoken'; formMore = false; stash = null;
         state.screen = 'add';
         render();
         return;
@@ -1294,8 +1363,9 @@
         playTone(220, 0.14, 'triangle');
       }
       state.completed += 1;
-      state.screen = 'reveal';
+      state.screen = 'question';
       render();
+      armAuto();
     }
 
     function skipQuestion() {
@@ -1305,9 +1375,10 @@
       cur.result = 'skip';
       state.streaks[state.turn] = 0;
       state.completed += 1;
-      state.screen = 'reveal';
+      state.screen = 'question';
       playTone(300, 0.1, 'triangle');
       render();
+      armAuto();
     }
 
     function showSpoken() {
@@ -1315,7 +1386,8 @@
       if (!cur) return;
       markUsed();
       cur.result = 'spoken-wait';
-      state.screen = 'reveal';
+      state.screen = 'question';
+      clearAuto();
       render();
     }
 
@@ -1331,8 +1403,9 @@
         state.streaks[state.turn] = 0;
       }
       state.completed += 1;
-      state.screen = 'reveal';
+      state.screen = 'question';
       render();
+      armAuto();
     }
 
     function applyCorrect() {
@@ -1350,12 +1423,13 @@
     }
 
     function afterReveal() {
+      clearAuto();
       var n = state.completed;
-      if (n > 0 && n % 3 === 0) {
+      if (n > 0 && n % 5 === 0) {
         startChallenge();
         return;
       }
-      if (n > 0 && n % 2 === 0) {
+      if (n > 0 && n % 4 === 0) {
         startTalk();
         return;
       }
@@ -1399,6 +1473,7 @@
     function awardLaugh() {
       if (laughUsed) return;
       if (state.laughs[state.turn] >= 2) return;
+      clearAuto();
       laughUsed = true;
       state.laughs[state.turn] += 1;
       state.scores[state.turn] += 50;
@@ -1409,6 +1484,7 @@
     function awardTeach() {
       var cur = state.current;
       if (!cur || !cur.teach || cur.teachAwarded) return;
+      clearAuto();
       cur.teachAwarded = true;
       state.scores[state.turn] += 50;
       playTone(784, 0.12);
@@ -1420,6 +1496,7 @@
     }
 
     function maybeEndOrBoard() {
+      clearAuto();
       if (totalLeft() === 0) {
         state.screen = 'end';
       } else {
@@ -1430,6 +1507,7 @@
     }
 
     function playAgain() {
+      clearAuto();
       state.scores = [0, 0];
       state.streaks = [0, 0];
       state.laughs = [0, 0];
@@ -1451,12 +1529,16 @@
     function hardReset() {
       var names = state.names.slice();
       var sound = state.sound;
+      var autoNext = state.autoNext;
+      clearAuto();
       state = newGameState();
       state.names = names;
       state.sound = sound;
+      state.autoNext = autoNext;
       editingId = null;
       formError = '';
-      formMode = 'mc';
+      formMode = 'spoken';
+      formMore = false;
       stash = null;
       laughUsed = false;
       hideModal();
@@ -1478,6 +1560,7 @@
       stash = null;
       var q = loadCustom().filter(function (x) { return x.id === id; })[0];
       formMode = q && q.mode === 'spoken' ? 'spoken' : 'mc';
+      formMore = !!(q && (q.mode === 'mc' || (q.explain && q.explain.length)));
       state.screen = 'add';
       render();
     }
@@ -1494,8 +1577,11 @@
       e.preventDefault();
       var q = (val('fq') || '').trim();
       var a = (val('fa') || '').trim();
-      var exp = (val('fe') || '').trim();
-      var mode = (document.querySelector('input[name="mode"]:checked') || {}).value || 'mc';
+      var exp = formMore ? (val('fe') || '').trim() : (val('fe') || '').trim();
+      var mode = 'spoken';
+      if (formMore) {
+        mode = (document.querySelector('input[name="mode"]:checked') || {}).value || 'spoken';
+      }
       if (!q || !a) {
         formError = 'Please add a question and an answer.';
         stashAddForm();
@@ -1508,6 +1594,7 @@
         var w = [(val('fw1') || '').trim(), (val('fw2') || '').trim(), (val('fw3') || '').trim()];
         if (!w[0] || !w[1] || !w[2]) {
           formError = 'Add three wrong choices, or switch to “say it out loud.”';
+          formMore = true;
           stashAddForm();
           render();
           restoreAddForm();
@@ -1531,7 +1618,8 @@
       editingId = null;
       formError = '';
       stash = null;
-      formMode = 'mc';
+      formMode = 'spoken';
+      formMore = false;
       state.screen = 'board';
       render();
     }
